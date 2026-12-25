@@ -104,7 +104,7 @@ flowchart LR
   subgraph 靜態網站
     H["/ 關卡地圖"]
     L["/level/[id] 關卡"]
-    C["/codex 觀念圖鑑"]
+    C["頂列的全版彈窗<br/>觀念圖鑑、故事提要"]
   end
   L --> E["lib/iam 引擎<br/>純函式"]
   L --> S["lib/progress<br/>localStorage"]

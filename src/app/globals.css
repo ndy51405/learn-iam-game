@@ -23,6 +23,8 @@
 
 :root {
   color-scheme: light;
+  /* 讓捲動定位避開置頂的導覽列 */
+  scroll-padding-top: 4rem;
 }
 
 body {

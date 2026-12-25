@@ -71,7 +71,7 @@ export function StoryButton() {
         ref={dialogRef}
         aria-labelledby="story-title"
         onClose={() => setIndex(0)}
-        className="story-dialog m-auto max-h-[92dvh] w-[min(36rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-4 border-oolong bg-label text-ink"
+        className="story-dialog m-auto max-h-[92dvh] w-[min(36rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-4 border-oolong bg-label text-base text-ink"
       >
         <div className="relative" style={{ background: page.ground }}>
           <svg viewBox="0 0 560 190" className="block w-full" aria-hidden>
