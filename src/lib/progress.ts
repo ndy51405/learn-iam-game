@@ -10,9 +10,11 @@ export interface Progress {
   /** 每關的最佳星數 */
   stars: Record<string, number>;
   unlockAll: boolean;
+  /** 進過任何一關，就不再自動播放開場故事 */
+  played: boolean;
 }
 
-const EMPTY: Progress = { stars: {}, unlockAll: false };
+const EMPTY: Progress = { stars: {}, unlockAll: false, played: false };
 let cache: Progress | undefined;
 const listeners = new Set<() => void>();
 
@@ -25,13 +27,19 @@ function parse(raw: string | null): Progress {
       const count = value?.stars?.[id];
       if (count === 1 || count === 2 || count === 3) stars[id] = count;
     }
-    return { stars, unlockAll: value?.unlockAll === true };
+    return {
+      stars,
+      unlockAll: value?.unlockAll === true,
+      // 舊版存檔沒有 played，有星星就代表玩過。
+      played: value?.played === true || Object.keys(stars).length > 0,
+    };
   } catch {
     return EMPTY;
   }
 }
 
-function read(): Progress {
+/** 直接讀取目前進度；在 render 中請改用 useProgress。 */
+export function readProgress(): Progress {
   if (!cache) {
     try {
       cache = parse(localStorage.getItem(STORAGE_KEY));
@@ -68,17 +76,22 @@ function subscribe(listener: () => void) {
 }
 
 export function useProgress(): Progress {
-  return useSyncExternalStore(subscribe, read, () => EMPTY);
+  return useSyncExternalStore(subscribe, readProgress, () => EMPTY);
 }
 
 export function recordStars(levelId: string, stars: number) {
-  const progress = read();
+  const progress = readProgress();
   if ((progress.stars[levelId] ?? 0) >= stars) return;
   write({ ...progress, stars: { ...progress.stars, [levelId]: stars } });
 }
 
+export function markPlayed() {
+  const progress = readProgress();
+  if (!progress.played) write({ ...progress, played: true });
+}
+
 export function setUnlockAll(unlockAll: boolean) {
-  write({ ...read(), unlockAll });
+  write({ ...readProgress(), unlockAll });
 }
 
 export function resetProgress() {
@@ -106,5 +119,9 @@ const RANKS = [
 
 export function rankOf(xp: number) {
   const index = RANKS.findLastIndex((rank) => xp >= rank.xp);
-  return { title: RANKS[index].title, next: RANKS[index + 1] as (typeof RANKS)[number] | undefined };
+  return {
+    title: RANKS[index].title,
+    xp: RANKS[index].xp,
+    next: RANKS[index + 1] as (typeof RANKS)[number] | undefined,
+  };
 }

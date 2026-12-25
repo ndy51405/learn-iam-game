@@ -15,6 +15,8 @@
   --color-roselle: #b3263f;
   --color-roselle-soft: #f8dfe3;
   --color-mango: #f4b73b;
+  --color-milktea: #c8955f;
+  --color-pearl: #33201a;
   --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Noto Sans TC", "Microsoft JhengHei", monospace;
 }
@@ -86,6 +88,53 @@ button:disabled {
   }
 }
 
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -52;
+  }
+}
+
+.animate-bob {
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+/* 珍珠沿著走過的路線往前流 */
+.animate-flow {
+  animation: flow 2.4s linear infinite;
+}
+
+/* 關卡按鈕：厚底、按下去會沉 */
+.node-button {
+  box-shadow:
+    0 7px 0 var(--node-edge),
+    0 12px 14px rgb(0 0 0 / 0.25);
+  transition:
+    transform 120ms,
+    box-shadow 120ms;
+}
+
+a:hover > .node-button {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 0 var(--node-edge),
+    0 16px 18px rgb(0 0 0 / 0.25);
+}
+
+a:active > .node-button {
+  transform: translateY(6px);
+  box-shadow: 0 1px 0 var(--node-edge);
+}
+
+.story-dialog::backdrop {
+  background: rgb(10 26 22 / 0.72);
+}
+
 .animate-stick {
   animation: stick 180ms ease-out;
 }
@@ -96,7 +145,9 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-stick,
-  .animate-stamp {
+  .animate-stamp,
+  .animate-bob,
+  .animate-flow {
     animation: none;
   }
 }

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getLevel } from "@/data/levels";
 import { runLevel, scoreLevel, type CheckResult, type Score } from "@/lib/iam/level";
 import type { PolicyState } from "@/lib/iam/types";
-import { recordStars } from "@/lib/progress";
+import { markPlayed, recordStars } from "@/lib/progress";
 import { CheckList } from "./check-list";
 import { DenyPanel, PabPanel } from "./guardrails";
 import { ResourceTree } from "./resource-tree";
@@ -22,6 +22,8 @@ export function LevelPlay({ levelId }: { levelId: string }) {
   const [score, setScore] = useState<Score>();
   // 重來時換 key，清掉各面板裡填到一半的表單
   const [round, setRound] = useState(0);
+
+  useEffect(markPlayed, []);
 
   function update(patch: Partial<PolicyState>) {
     setState((current) => ({ ...current, ...patch }));
