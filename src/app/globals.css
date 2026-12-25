@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-counter: #dfe9e4;
+  --color-panel: #f4f8f6;
+  --color-label: #ffffff;
+  --color-ink: #14302a;
+  --color-ink-soft: #4a635c;
+  --color-line: #b9cbc4;
+  --color-oolong: #17473d;
+  --color-taro: #6a4a9c;
+  --color-taro-soft: #e9e1f4;
+  --color-matcha: #2f7a43;
+  --color-matcha-soft: #dcefdc;
+  --color-roselle: #b3263f;
+  --color-roselle-soft: #f8dfe3;
+  --color-mango: #f4b73b;
+  --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Noto Sans TC", "Microsoft JhengHei", monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-counter);
+  color: var(--color-ink);
+  line-height: 1.7;
+}
+
+button,
+summary,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-taro);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-quiet {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md px-4 text-sm font-bold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-taro text-white hover:bg-[#573a85] disabled:bg-line disabled:text-ink-soft;
+  }
+  .btn-quiet {
+    @apply border border-line bg-label text-ink hover:border-ink-soft;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .field {
+    @apply min-h-10 w-full min-w-0 rounded-md border border-line bg-label px-2 text-sm text-ink;
+  }
+  /* 杯身標籤：熱感紙白底、上緣一道機器裁切的虛線 */
+  .cup-label {
+    @apply rounded-[3px] bg-label font-mono text-ink;
+    border-top: 2px dashed var(--color-line);
+    box-shadow:
+      0 1px 0 var(--color-line),
+      0 3px 8px rgb(20 48 42 / 0.13);
+  }
+}
+
+@keyframes stick {
+  from {
+    transform: translateY(-10px) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-stick {
+  animation: stick 180ms ease-out;
+}
+
+.animate-stamp {
+  animation: stamp 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stick,
+  .animate-stamp {
+    animation: none;
+  }
+}

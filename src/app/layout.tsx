@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: { default: "茶脈 IAM 特訓", template: "%s｜茶脈 IAM 特訓" },
+  description: "在一間虛構的手搖飲 SaaS 公司裡，動手修好 13 份 GCP IAM 政策。",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="zh-Hant-TW" className={`${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <header className="bg-oolong text-white">
+          <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <Link href="/" className="text-lg font-black tracking-wide">
+              茶脈 IAM 特訓
+            </Link>
+            <div className="flex gap-5 text-sm">
+              <Link href="/" className="hover:underline">
+                關卡
+              </Link>
+              <Link href="/codex" className="hover:underline">
+                觀念圖鑑
+              </Link>
+            </div>
+          </nav>
+        </header>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+        <footer className="mx-auto w-full max-w-7xl px-4 pb-8 text-sm text-ink-soft sm:px-6">
+          茶脈 TeaPulse 是虛構公司。遊戲裡的角色只收錄關卡用到的權限，實際設定請以 Google Cloud
+          官方文件為準。
+        </footer>
+      </body>
+    </html>
+  );
+}
