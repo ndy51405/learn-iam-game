@@ -4,7 +4,9 @@
 
 每一關都由內建的 IAM 引擎實際計算結果，過關的解法不只一種。過關後可以看到同一份政策在真實環境的 gcloud 寫法。
 
-## 開始玩
+線上玩：https://ndy51405.github.io/learn-iam-game/
+
+## 在本機玩
 
 需要 Node.js 22 以上。
 
@@ -24,6 +26,10 @@ npm run dev
 | `npm start` | 用本機伺服器開啟 `out/` |
 | `npm test` | 引擎與關卡測試 |
 | `npm run lint`、`npm run typecheck` | 靜態檢查 |
+
+## 部署
+
+推送到 `main` 後，`.github/workflows/deploy.yml` 會執行檢查與測試，再發布到 GitHub Pages。repo 的 Settings → Pages → Source 要選 GitHub Actions。
 
 ## 程式結構
 
