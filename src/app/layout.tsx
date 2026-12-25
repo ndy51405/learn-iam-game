@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { StoryButton } from "@/components/story-dialog";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -18,17 +19,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="zh-Hant-TW" className={`${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <header className="bg-oolong text-white">
-          <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <Link href="/" className="text-lg font-black tracking-wide">
+          <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <Link href="/" className="text-base font-black sm:text-lg">
               茶脈 IAM 特訓
             </Link>
-            <div className="flex gap-5 text-sm">
+            <div className="flex shrink-0 gap-3 text-sm sm:gap-5">
               <Link href="/" className="hover:underline">
                 關卡
               </Link>
               <Link href="/codex" className="hover:underline">
                 觀念圖鑑
               </Link>
+              <StoryButton />
             </div>
           </nav>
         </header>
